@@ -1,2 +1,11 @@
 .env
-static/uploads/
+
+# 使用者上傳檔案：內容不進版控，但資料夾說明文件 README.md 要進版控。
+# 用整個目錄當 ignore 規則（像之前那樣直接寫 static/uploads/）會讓 git
+# 完全不進去看目錄內容，連底下的 !README.md 放行規則都不會生效，
+# 所以要改成 `目錄/*` 擋內容、逐層加 `!README.md` 放行。
+static/uploads/*
+!static/uploads/README.md
+!static/uploads/teacher_certs
+static/uploads/teacher_certs/*
+!static/uploads/teacher_certs/README.md

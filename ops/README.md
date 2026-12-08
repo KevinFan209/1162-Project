@@ -3,7 +3,7 @@
 這個目錄放的是**營運工具**，不是遊戲程式本身。遊戲程式在 `../BeeRich/`。
 
 存在的理由：BeeRich 是雙人即時連線遊戲，但團隊四個人不在同一個區網，
-沒辦法一起測可玩性。這裡的腳本會把本機伺服器透過 Cloudflare 隧道
+沒辦法一起測可玩性。這裡的腳本會把本機伺服器透過 ngrok 隧道
 開成一個公開的 HTTPS 網址，讓組員從任何地方連進來一起玩。
 
 ---
@@ -34,7 +34,7 @@ XAMPP 的 MySQL 也要先開起來。
 .\ops\scripts\dev-tunnel.ps1
 ```
 
-腳本會依序：啟動 uvicorn（`main:sio_app`，在 `BeeRich/` 目錄下）→ 建立 Cloudflare 隧道
+腳本會依序：啟動 uvicorn（`main:sio_app`，在 `BeeRich/` 目錄下）→ 建立 ngrok 隧道
 → 印出網址並複製到剪貼簿。把網址貼到 Discord 給組員即可。
 
 按 `Ctrl+C` 會一併關掉伺服器與隧道。
