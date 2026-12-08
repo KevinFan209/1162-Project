@@ -67,8 +67,6 @@ sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins="*")
 
 sio_app = socketio.ASGIApp(sio, other_asgi_app=app)
 
-AVATAR_DIR = os.path.join("static", "avatars")
-os.makedirs(AVATAR_DIR, exist_ok=True)
 os.makedirs("models", exist_ok=True)
 
 # 🏆 相機拍的人臉貼圖存成實體檔案（跟 users.character_data 的配方分開，

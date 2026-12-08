@@ -33,8 +33,8 @@
 - `assets/`：圖片素材（首頁宣傳圖、天空盒），見該資料夾 README。
 - `models/`：角色 3D 模型（`.glb`），見該資料夾 README。
 - `dice_faces/`、`outlines/`：骰子貼圖、手勢輪廓圖，見各自 README。
-- `avatars/`、`char_face_camera/`、`uploads/`：使用者上傳/執行期產生的檔案，
-  不是原始素材，見各自 README。
+- `char_face_camera/`、`uploads/`：使用者上傳/執行期產生的檔案，不是原始
+  素材，見各自 README。
 - `sounds/`：音效。
 
 ## 其他檔案
