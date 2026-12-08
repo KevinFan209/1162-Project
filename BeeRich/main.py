@@ -46,7 +46,7 @@ from openai import AsyncOpenAI
 from fastapi.responses import FileResponse, RedirectResponse
 import seed_handbook
 
-# 🏆 讀取 PyPoly/.env（機敏設定：SENDER_EMAIL / SENDER_PASSWORD / SECRET_KEY 等）
+# 🏆 讀取 BeeRich/.env（機敏設定：SENDER_EMAIL / SENDER_PASSWORD / SECRET_KEY 等）
 load_dotenv()
 
 # --- 請加入這段 ---
@@ -340,7 +340,7 @@ app.add_middleware(
 GOOGLE_CLIENT_ID = "174084310746-5nhhblrrd4bii9nd6smf4oqb2a0j1ro1.apps.googleusercontent.com"
 ADMIN_EMAILS = ["admin@gmail.com"]
 
-# 📧 Gmail SMTP 設定（改由環境變數提供；請於 PyPoly/.env 填入，切勿寫死於程式碼）
+# 📧 Gmail SMTP 設定（改由環境變數提供；請於 BeeRich/.env 填入，切勿寫死於程式碼）
 #    ⚠️ 原先寫死的應用程式密碼已移除，請至 Google 帳戶撤銷該密碼並重新產生。
 # 檔案上方確認有執行 load_dotenv()
 SENDER_EMAIL = os.getenv("SENDER_EMAIL")
@@ -1852,7 +1852,7 @@ async def get_map_config(
                      "q_count": len(questions), "c_count": len(countries),
                      "qtype": db_qtype,
                      "hint": f"找不到 {db_mode}/{db_qtype}/{difficulty} 的題目，"
-                             f"請到後台 question.html 新增，或在 PyPoly/ 底下跑 python seed_data.py"}
+                             f"請到後台 question.html 新增，或在 BeeRich/ 底下跑 python seed_data.py"}
 
         adventure_tiles = []
         adventure_geo = []  # 與 adventure_tiles 一一對應的 (lat, lon, elev_m)

@@ -60,7 +60,7 @@ SQLAlchemy 的 `create_all()` 只會建**不存在的資料表**，不會替既�
 | 進容器裡下指令 | `docker compose exec app bash` |
 | 改了 requirements.txt | `docker compose up -d --build` |
 
-**改程式碼不用重建**：`PyPoly/` 是掛載進容器的，用你熟悉的編輯器改檔案存檔，
+**改程式碼不用重建**：`BeeRich/` 是掛載進容器的，用你熟悉的編輯器改檔案存檔，
 後端會自動重啟（`.py`），前端重整瀏覽器就好（`.html` / `.js`）。
 
 ## 五、資料庫

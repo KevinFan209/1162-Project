@@ -12,7 +12,7 @@ from __future__ import annotations
 import sys
 
 # UTF-8 輸出保險：避免在 cp950(繁中) 主控台下，含 emoji 的 print 直接讓 bot 崩潰
-# （與 PyPoly/main.py 開頭相同的處理）
+# （與 BeeRich/main.py 開頭相同的處理）
 for _stream in (sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8")
@@ -106,7 +106,7 @@ class OpsBot(commands.Bot):
 
     async def on_ready(self):
         print(f"🤖 已登入為 {self.user}")
-        print(f"   PyPoly 目錄：{config.PYPOLY_DIR}")
+        print(f"   BeeRich 目錄：{config.BEERICH_DIR}")
         print(f"   ngrok：{config.NGROK}  網域：{config.NGROK_DOMAIN}")
         await self.change_presence(activity=discord.Game(name="/start 開遊戲"))
 

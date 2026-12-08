@@ -170,9 +170,9 @@ async def ensure_worktree(branch: str) -> tuple[bool, Path | None, str]:
     existing = existing_worktrees()
     if branch in existing:
         p = existing[branch]
-        if (p / "PyPoly" / "main.py").exists():
+        if (p / "BeeRich" / "main.py").exists():
             return True, p, ""
-        return False, None, f"分支 `{branch}` 的工作目錄 {p} 裡找不到 PyPoly/main.py"
+        return False, None, f"分支 `{branch}` 的工作目錄 {p} 裡找不到 BeeRich/main.py"
 
     path = worktree_path(branch)
     if not _inside_project_root(path):
@@ -187,8 +187,8 @@ async def ensure_worktree(branch: str) -> tuple[bool, Path | None, str]:
     if not ok:
         return False, None, f"建立 worktree 失敗：\n```\n{out[-500:]}\n```"
 
-    if not (path / "PyPoly" / "main.py").exists():
-        return False, None, f"worktree 已建立但找不到 {path / 'PyPoly' / 'main.py'}"
+    if not (path / "BeeRich" / "main.py").exists():
+        return False, None, f"worktree 已建立但找不到 {path / 'BeeRich' / 'main.py'}"
 
     return True, path, f"已為分支 `{branch}` 建立工作目錄"
 
@@ -270,25 +270,25 @@ async def update(branch: str, path: Path) -> str:
 # ── .env ────────────────────────────────────────────────────
 
 def ensure_env(path: Path) -> str:
-    """確保該 worktree 有 PyPoly/.env。回傳說明（空字串代表本來就有或複製成功）。
+    """確保該 worktree 有 BeeRich/.env。回傳說明（空字串代表本來就有或複製成功）。
 
     .env 被 gitignore，所以新建的 worktree 一定沒有。少了它，SECRET_KEY 會退回
     程式碼裡的公開預設值，環境部 AQI 也拿不到金鑰——但遊戲仍然跑得起來，
     所以這裡只警告不擋。
     """
-    target = path / "PyPoly" / ".env"
+    target = path / "BeeRich" / ".env"
     if target.exists():
         return ""
 
-    source = config.CONTROL_WORKTREE / "PyPoly" / ".env"
+    source = config.CONTROL_WORKTREE / "BeeRich" / ".env"
     if not source.exists():
-        return "⚠️ 這個分支沒有 PyPoly/.env，且找不到可複製的來源。SECRET_KEY 會用公開預設值。"
+        return "⚠️ 這個分支沒有 BeeRich/.env，且找不到可複製的來源。SECRET_KEY 會用公開預設值。"
 
     try:
         shutil.copy2(source, target)
         return ""
     except OSError as e:
-        return f"⚠️ 複製 PyPoly/.env 失敗（{e.__class__.__name__}），SECRET_KEY 會用公開預設值。"
+        return f"⚠️ 複製 BeeRich/.env 失敗（{e.__class__.__name__}），SECRET_KEY 會用公開預設值。"
 
 
 # ── 顯示用 ──────────────────────────────────────────────────

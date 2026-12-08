@@ -1,5 +1,5 @@
 ﻿<#
-  PyPoly 遠端測試一鍵啟動
+  BeeRich 遠端測試一鍵啟動
 
   啟動 uvicorn (main:sio_app) + ngrok 隧道，
   並印出組員可以直接點開的 HTTPS 網址（固定網址，每次都一樣）。
@@ -13,10 +13,10 @@ $ErrorActionPreference = 'Stop'
 # ---------- 路徑 ----------
 $OpsRoot   = Split-Path -Parent $PSScriptRoot   # ops/
 $RepoRoot  = Split-Path -Parent $OpsRoot        # 專案根目錄
-$PyPolyDir = Join-Path $RepoRoot 'PyPoly'
+$BeeRichDir = Join-Path $RepoRoot 'BeeRich'
 
-if (-not (Test-Path (Join-Path $PyPolyDir 'main.py'))) {
-    Write-Host "[X] 找不到 $PyPolyDir\main.py，請確認腳本位置正確。" -ForegroundColor Red
+if (-not (Test-Path (Join-Path $BeeRichDir 'main.py'))) {
+    Write-Host "[X] 找不到 $BeeRichDir\main.py，請確認腳本位置正確。" -ForegroundColor Red
     exit 1
 }
 
@@ -39,8 +39,8 @@ if (-not (Test-Path $NgrokExe)) {
 # 固定網域。換帳號時改這裡，或設環境變數 NGROK_DOMAIN。
 $NgrokDomain = if ($env:NGROK_DOMAIN) { $env:NGROK_DOMAIN } else { 'headless-clutch-mangle.ngrok-free.dev' }
 
-if (-not (Test-Path (Join-Path $PyPolyDir '.env'))) {
-    Write-Host "[!] PyPoly\.env 不存在，SECRET_KEY 會使用程式碼裡的公開預設值。" -ForegroundColor Yellow
+if (-not (Test-Path (Join-Path $BeeRichDir '.env'))) {
+    Write-Host "[!] BeeRich\.env 不存在，SECRET_KEY 會使用程式碼裡的公開預設值。" -ForegroundColor Yellow
     Write-Host "    公開曝露前請先依 .env.example 建立 .env。" -ForegroundColor Yellow
 }
 
@@ -50,7 +50,7 @@ if (Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyCont
 }
 
 # ---------- 記錄檔 ----------
-$LogDir = Join-Path $env:TEMP 'pypoly-ops'
+$LogDir = Join-Path $env:TEMP 'beerich-ops'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $UviOut = Join-Path $LogDir 'uvicorn.out.log'
 $UviErr = Join-Path $LogDir 'uvicorn.err.log'
@@ -63,12 +63,12 @@ $tunnel  = $null
 
 try {
     # ---------- 1. 啟動遊戲伺服器 ----------
-    # 必須在 PyPoly/ 目錄下執行（StaticFiles 與 norm_hand_standards.json 都是相對路徑）
+    # 必須在 BeeRich/ 目錄下執行（StaticFiles 與 norm_hand_standards.json 都是相對路徑）
     # 進入點必須是 sio_app，用 main:app 會讓 /socket.io 回 404
-    Write-Host "`n[1/2] 啟動 PyPoly 伺服器 ..." -ForegroundColor Cyan
+    Write-Host "`n[1/2] 啟動 BeeRich 伺服器 ..." -ForegroundColor Cyan
     $uvicorn = Start-Process -FilePath 'python' `
         -ArgumentList '-m', 'uvicorn', 'main:sio_app', '--host', '0.0.0.0', '--port', '8000' `
-        -WorkingDirectory $PyPolyDir -PassThru -NoNewWindow `
+        -WorkingDirectory $BeeRichDir -PassThru -NoNewWindow `
         -RedirectStandardOutput $UviOut -RedirectStandardError $UviErr
 
     # 等待 socket.io 握手成功，代表伺服器真的起來了

@@ -8,7 +8,7 @@
 
 ## 安裝
 ```bash
-cd PyPoly
+cd BeeRich
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -27,10 +27,10 @@ python create_admin.py         # 建立管理員帳號
 ## 啟動伺服器 ⚠️ 必須指向 sio_app
 多人同步走 Socket.IO，入口是 `sio_app`（不是 `app`）。
 用 `uvicorn main:app` 或 `fastapi dev main.py` 會讓 `/socket.io` 回 404、多人流程靜默失效。
-且必須在 `PyPoly/` 目錄下啟動（`StaticFiles` 與手勢標準檔為相對路徑）：
+且必須在 `BeeRich/` 目錄下啟動（`StaticFiles` 與手勢標準檔為相對路徑）：
 
 ```bash
-cd PyPoly
+cd BeeRich
 uvicorn main:sio_app --host 0.0.0.0 --port 8000
 ```
 

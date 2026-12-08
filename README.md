@@ -22,18 +22,18 @@ cd 1162-Project
 
 | 位置 | 說明 |
 |---|---|
-| **`PyPoly/`** | **實際的遊戲專案**（FastAPI + Socket.IO 後端、Three.js 前端）。啟動方式見 `PyPoly/README.md` |
+| **`BeeRich/`** | **實際的遊戲專案**（FastAPI + Socket.IO 後端、Three.js 前端）。啟動方式見 `BeeRich/README.md` |
 | `ops/` | 營運工具：ngrok 隧道腳本、Discord 控制 bot |
 | `past/` | 已不再維護的早期原型封存，說明見 `past/README.md` |
 
-啟動遊戲（詳細步驟與注意事項見 `PyPoly/README.md`）：
+啟動遊戲（詳細步驟與注意事項見 `BeeRich/README.md`）：
 
 ```bash
-cd PyPoly
+cd BeeRich
 uvicorn main:sio_app --host 0.0.0.0 --port 8000   # 進入點必須是 sio_app
 ```
 
 > 實際的系統架構、技術選擇、API／Socket.IO 事件、資料庫結構，一律以
-> `PyPoly/` 的程式碼與 `PyPoly/changeLog.txt` 為單一事實來源——這裡
+> `BeeRich/` 的程式碼與 `BeeRich/changeLog.txt` 為單一事實來源——這裡
 > 不重複維護一份架構說明，避免兩邊內容日後各自偏離變得矛盾。詳細的
-> 啟動步驟、環境需求、初始化資料庫見 `PyPoly/README.md`。
+> 啟動步驟、環境需求、初始化資料庫見 `BeeRich/README.md`。

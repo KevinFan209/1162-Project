@@ -15,7 +15,7 @@ import httpx
 
 import config
 
-# 固定指令：必須在 PyPoly/ 目錄下執行（StaticFiles 與手勢標準檔皆為相對路徑），
+# 固定指令：必須在 BeeRich/ 目錄下執行（StaticFiles 與手勢標準檔皆為相對路徑），
 # 且進入點必須是 sio_app（用 main:app 會讓 /socket.io 回 404）
 _CMD = [
     sys.executable, "-m", "uvicorn", "main:sio_app",
@@ -65,7 +65,7 @@ async def start(ready_timeout: float = 30.0,
     """啟動伺服器。回傳 (成功, 訊息)。
 
     branch / workdir 由 branch_manager.prepare() 提供，代表要服務哪個分支。
-    兩者都省略時沿用 config.PYPOLY_DIR（單一分支時的舊行為）。
+    兩者都省略時沿用 config.BEERICH_DIR（單一分支時的舊行為）。
 
     ⚠️ workdir 必須是已經通過 branch_manager 白名單驗證的路徑。
        本模組不自行解析任何來自 Discord 的字串。
@@ -76,7 +76,7 @@ async def start(ready_timeout: float = 30.0,
         who = "由 bot 啟動" if owned() else "由其他方式啟動（例如 dev-tunnel.ps1）"
         return True, f"伺服器已在執行中（{who}）"
 
-    target = Path(workdir) / "PyPoly" if workdir else config.PYPOLY_DIR
+    target = Path(workdir) / "BeeRich" if workdir else config.BEERICH_DIR
     if not (target / "main.py").exists():
         return False, f"找不到 {target / 'main.py'}"
 

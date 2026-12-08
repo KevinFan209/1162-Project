@@ -77,7 +77,7 @@ services:
       # 忘記密碼與空氣品質會走保底值，遊戲照常可玩，也不必把金鑰散出去。
     volumes:
       # 把原始碼掛進來，改檔案立即生效不用重建映像
-      - ./PyPoly:/app
+      - ./BeeRich:/app
       # 但 __pycache__ 不要跟主機共用（Windows 產生的 .pyc 在 Linux 無效）
       - /app/__pycache__
     ports:

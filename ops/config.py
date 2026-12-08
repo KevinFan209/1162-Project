@@ -17,9 +17,9 @@ DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "").strip()
 _guild = os.getenv("GUILD_ID", "").strip()
 GUILD_ID = int(_guild) if _guild.isdigit() else None
 
-# ── PyPoly 伺服器 ──
-_pypoly = os.getenv("PYPOLY_DIR", "").strip()
-PYPOLY_DIR = Path(_pypoly) if _pypoly else (REPO_ROOT / "PyPoly")
+# ── BeeRich 伺服器 ──
+_beerich = os.getenv("BEERICH_DIR", "").strip()
+BEERICH_DIR = Path(_beerich) if _beerich else (REPO_ROOT / "BeeRich")
 SERVER_PORT = int(os.getenv("SERVER_PORT", "8000") or 8000)
 SERVER_LOCAL_URL = f"http://127.0.0.1:{SERVER_PORT}"
 
@@ -135,6 +135,6 @@ def missing() -> list[str]:
     problems = []
     if not DISCORD_TOKEN:
         problems.append("DISCORD_TOKEN 未設定（請複製 ops/.env.example 為 ops/.env 並填入）")
-    if not (PYPOLY_DIR / "main.py").exists():
-        problems.append(f"找不到 {PYPOLY_DIR / 'main.py'}，請確認 PYPOLY_DIR 設定")
+    if not (BEERICH_DIR / "main.py").exists():
+        problems.append(f"找不到 {BEERICH_DIR / 'main.py'}，請確認 BEERICH_DIR 設定")
     return problems

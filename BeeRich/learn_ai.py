@@ -1,4 +1,4 @@
-"""AI 導師對話引擎 —— PyPoly/learn_ai.py"""
+"""AI 導師對話引擎 —— BeeRich/learn_ai.py"""
 from __future__ import annotations
 
 import os

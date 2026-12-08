@@ -1,6 +1,6 @@
 # ops —— BeeRich 遠端協作測試環境
 
-這個目錄放的是**營運工具**，不是遊戲程式本身。遊戲程式在 `../PyPoly/`。
+這個目錄放的是**營運工具**，不是遊戲程式本身。遊戲程式在 `../BeeRich/`。
 
 存在的理由：BeeRich 是雙人即時連線遊戲，但團隊四個人不在同一個區網，
 沒辦法一起測可玩性。這裡的腳本會把本機伺服器透過 Cloudflare 隧道
@@ -25,7 +25,7 @@ ngrok config add-authtoken <你在 ngrok.com 儀表板拿到的 token>
 > 固定網域預設是 `headless-clutch-mangle.ngrok-free.dev`（免費方案每個帳號一個）。
 > 換帳號的話在 `ops/.env` 設 `NGROK_DOMAIN=你的網域` 即可，不必動程式。
 
-另外確認 `..\PyPoly\.env` 存在（沒有的話依 `.env.example` 建立，填入隨機 `SECRET_KEY`）。
+另外確認 `..\BeeRich\.env` 存在（沒有的話依 `.env.example` 建立，填入隨機 `SECRET_KEY`）。
 XAMPP 的 MySQL 也要先開起來。
 
 ### 每次要揪團測試時
@@ -34,7 +34,7 @@ XAMPP 的 MySQL 也要先開起來。
 .\ops\scripts\dev-tunnel.ps1
 ```
 
-腳本會依序：啟動 uvicorn（`main:sio_app`，在 `PyPoly/` 目錄下）→ 建立 Cloudflare 隧道
+腳本會依序：啟動 uvicorn（`main:sio_app`，在 `BeeRich/` 目錄下）→ 建立 Cloudflare 隧道
 → 印出網址並複製到剪貼簿。把網址貼到 Discord 給組員即可。
 
 按 `Ctrl+C` 會一併關掉伺服器與隧道。
@@ -111,7 +111,7 @@ https://headless-clutch-mangle.ngrok-free.dev/static/login.html
 目前正在服務的分支。
 
 第一次指定某個分支時，bot 會自動用 `git worktree` 在 `PROJECT_ROOT` 底下建好
-該分支的資料夾，並把 `PyPoly/.env` 複製過去。之後每次啟動都會先 `git fetch`
+該分支的資料夾，並把 `BeeRich/.env` 複製過去。之後每次啟動都會先 `git fetch`
 並快轉到遠端最新——組員 push 完，你 `/restart` 就拿到新版本。
 
 **工作目錄有未提交的改動時會跳過更新**，改用磁碟上現有的版本並在回覆裡說明。
@@ -267,7 +267,7 @@ ops/
 
 `services/project_context.py` 平常只給一份「程式碼地圖」（檔案清單、
 REST 路由、Socket.IO 事件、資料表欄位、函式名，加 changeLog 尾段），
-**不是完整原始碼**——實測量過 token 數，整個 `PyPoly/` 約 247,000
+**不是完整原始碼**——實測量過 token 數，整個 `BeeRich/` 約 247,000
 token，用 340 tok/s 的 prefill 速度單次要 5～12 分鐘，超過 Discord
 followup 15 分鐘的額度，而且長脈絡會讓問題被淹沒、回答品質下降。
 

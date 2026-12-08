@@ -111,7 +111,7 @@ def fetch_aqi_by_name(station_name: str | None) -> dict | None:
         return None
 
     if not API_KEY:
-        print("⚠️ MOENV_API_KEY 未設定，冒險格不會有空氣品質加成（請於 PyPoly/.env 填入）")
+        print("⚠️ MOENV_API_KEY 未設定，冒險格不會有空氣品質加成（請於 BeeRich/.env 填入）")
         return None
 
     target_sitename = STATION_SITENAMES[station]

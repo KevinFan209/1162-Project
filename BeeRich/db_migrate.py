@@ -10,7 +10,7 @@ database.py 用的是 SQLAlchemy 的 create_all()，它只會建立「不存在�
   · MIGRATIONS：新增欄位（users 的角色外觀、questions 的題型與程式碼題欄位）
   · post_migrate()：改型別與回填既有資料（content 放寬成 TEXT、qtype 回填）
 
-用法（在 PyPoly 目錄下）：
+用法（在 BeeRich 目錄下）：
     python db_migrate.py
 
 刻意設計成可重複執行：每個欄位都先問過 information_schema，已存在就跳過，

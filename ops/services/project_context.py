@@ -3,7 +3,7 @@
 
 為什麼是地圖而不是原始碼：
     實測全量餵入不可行——用 llama.cpp 自己的 tokenizer 量過，
-    game.html 一個檔案就約 102,000 token、整個 PyPoly/ 約 247,000 token，
+    game.html 一個檔案就約 102,000 token、整個 BeeRich/ 約 247,000 token，
     而 prefill 速度約 340 tok/s，等於單次 /ask 要 5～12 分鐘
     （Discord 的 followup 額度只有 15 分鐘），且長脈絡會讓問題被淹沒、
     回答品質反而下降。
@@ -160,7 +160,7 @@ def _stamp() -> tuple:
 
 
 def _source_files() -> list[Path]:
-    root = config.PYPOLY_DIR
+    root = config.BEERICH_DIR
     files = list(root.glob("*.py"))
     files += sorted(root.glob("static/*.html"))
     files += sorted(root.glob("static/*.js"))
@@ -178,7 +178,7 @@ def _build_map() -> str:
     if _cache is not None and stamp == _cache_stamp:
         return _cache
 
-    root = config.PYPOLY_DIR
+    root = config.BEERICH_DIR
     routes, sockets_be, models, py_funcs = [], [], [], []
 
     for p in sorted(root.glob("*.py")):

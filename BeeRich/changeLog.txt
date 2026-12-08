@@ -6668,3 +6668,68 @@ PyPoly 變更紀錄 (changeLog)
   上次模擬測試沒有刻意測這個流程），待使用者實機重新確認「按下準備
   完成」後是不是真的能往下進入開場動畫、先後手判定。
 ========================================================================
+
+========================================================================
+[2026-12-08] 專案交接收尾：資料夾 PyPoly/ → BeeRich/ 實體改名
+
+  背景：2026-11-05 已經做過一次「PyPoly → BeeRich」改名，但那次明確
+  決定資料夾本身不改（理由：被 Discord bot /start、docker COPY、13 個
+  worktree 分支的路徑假設綁得很深，改資料夾名風險遠大於效益），只改
+  了程式碼/文字裡的字面值。現在使用者要把專案交接給學弟妹，決定把這
+  個最後殘留的「PyPoly」資料夾名稱也一併改掉，讓交接出去的這份
+  （main worktree）完全自洽、不再有舊名字殘留。
+
+  範圍決策（先進 Plan Mode 跟使用者逐項確認過）：
+  - 新資料夾名稱用 BeeRich（跟品牌字樣大小寫一致，不是全小寫 beerich）。
+  - 環境變數 PYPOLY_DIR 一併徹底改成 BEERICH_DIR，不保留舊變數名相容
+    ——交接是重新開始的時間點，順便讓變數名跟新資料夾名一致。
+  - 之後 ops/ 的多分支工具（Discord bot /start、branch_manager.py）
+    不需要再認得其他 14 個舊 worktree（sandyai、hsuan_teacher 等資料夾
+    仍叫 PyPoly/）——之後只用這個改名後的分支，不做新舊兩個名稱並存
+    的相容邏輯。
+  - past/ 封存區、changeLog.txt 既有歷史紀錄文字不動（只在這裡追加
+    新紀錄，不回頭改寫歷史）。
+  - 沿用上次改名「刻意排除」的 3 處，這次也不動（跟改名無關的另一
+    議題）：auth_utils.py 的 SECRET_KEY 預設值、docker-compose.yml/
+    database.py 裡資料庫密碼字面值 pypoly、.env 裡真實 Gmail 寄信帳號
+    pypoly.service@gmail.com。
+
+  過程中的插曲：第一次 git mv 因資料夾被執行中的 uvicorn 行程鎖住而
+  失敗（Permission denied）。排查後發現不是正式伺服器，是先前在這個
+  對話階段測試用、沒收乾淨的兩個背景行程（一個 bash 腳本 cd 進
+  main/PyPoly 跑 uvicorn main:sio_app --port 8123 測 game.html/login、
+  另一個是它啟動的 python uvicorn 子行程），關掉這兩個行程後鎖就解開，
+  git mv 成功並正確辨識為 rename。
+
+  修改內容：
+  - git mv PyPoly BeeRich（保留 git 歷史）。
+  - 根目錄 infra：Dockerfile（COPY 路徑、WORKDIR 註解）、
+    docker-compose.yml（./PyPoly:/app → ./BeeRich:/app，密碼字面值
+    pypoly 不動）、.gitignore／.dockerignore（路徑條目）、DOCKER.md、
+    根目錄 README.md（表格、cd 指令、文件互相指向的路徑）。
+  - ops/ 工具：config.py（PYPOLY_DIR→BEERICH_DIR，含預設路徑與錯誤
+    訊息）、.env.example（區段標頭與變數名）、README.md（5 處路徑
+    引用）、bot.py（印出的目錄變數與註解）、branch_manager.py（3 處
+    找 main.py / 複製 .env 的路徑檢查）、server_manager.py（啟動
+    uvicorn 的工作目錄判斷）、project_context.py（程式碼地圖的 root
+    來源，2 處）、llm_client.py（系統提示裡的路徑說明）、
+    scripts/dev-tunnel.ps1（$PyPolyDir→$BeeRichDir 變數改名、暫存
+    log 目錄 pypoly-ops→beerich-ops、標頭與提示文字）。
+  - BeeRich/ 資料夾內部純文字路徑註解：README.md（cd 指令）、
+    db_migrate.py、seed_scenarios.sql、main.py（2 處 .env 路徑註解、
+    1 處錯誤訊息文字）、learn_ai.py（檔頭 docstring）。
+
+  驗證：
+  - 改過的 .py（config.py、bot.py、branch_manager.py、
+    server_manager.py、project_context.py、llm_client.py、main.py、
+    db_migrate.py、learn_ai.py）全部跑 python -m py_compile 通過。
+  - docker-compose.yml 用 pyyaml 解析，格式正常。
+  - 全專案（排除 past/ 與 changeLog.txt 歷史段落）用大小寫不分的
+    grep -ri pypoly 掃過，剩下的命中只落在這次「刻意排除」的 3 處、
+    changeLog.txt 歷史紀錄、past/ 封存區，沒有遺漏的品牌名稱殘留。
+  - 確認 BeeRich/ 資料夾存在且內容完整（main.py、models.py 等關鍵
+    檔案都在新路徑下），舊的 PyPoly/ 路徑已不存在。
+  - ⚠️ 提醒：若正式伺服器上有 systemd/supervisor 設定或其他寫死絕對
+    路徑 .../main/PyPoly 的外部設定（repo 之外的東西），需要使用者
+    自己手動同步更新；本機重新啟動伺服器時記得改用新路徑 cd BeeRich。
+========================================================================

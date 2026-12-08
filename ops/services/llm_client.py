@@ -25,7 +25,7 @@ SYSTEM_PROMPT = """你是 BeeRich 專案的技術問答助理，服務對象是�
 專案概要：
 - BeeRich 是一款「程式教學互動大富翁」，雙人連線，用攝影機手勢與體感操作。
 - 後端：FastAPI + python-socketio，ASGI 進入點是 sio_app（用 main:app 會讓 /socket.io 回 404）。
-  必須在 PyPoly/ 目錄下啟動，因為 StaticFiles 與手勢標準檔都是相對路徑。
+  必須在 BeeRich/ 目錄下啟動，因為 StaticFiles 與手勢標準檔都是相對路徑。
 - 前端：原生 HTML/JS + Three.js r128 + GSAP，全部在 static/ 下；game.html 是遊戲引擎主體。
 - 影像辨識：MediaPipe 跑在瀏覽器，只把 landmarks 傳給後端，由 game_start.py 的
   GestureDetector / PoseDetector / BirdDetector 判定。
