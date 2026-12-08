@@ -67,15 +67,12 @@ sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins="*")
 
 sio_app = socketio.ASGIApp(sio, other_asgi_app=app)
 
-os.makedirs("models", exist_ok=True)
-
 # 🏆 相機拍的人臉貼圖存成實體檔案（跟 users.character_data 的配方分開，
 # 配方欄位 8KB 上限就是設計成不放圖片的）。
 CAMERA_FACE_DIR = os.path.join("static", "char_face_camera")
 os.makedirs(CAMERA_FACE_DIR, exist_ok=True)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
-app.mount("/models", StaticFiles(directory="models"), name="models")
 
 # 🏆 終極 Favicon 強制路由：只要瀏覽器要圖示，一律塞這張給它！
 @app.get("/favicon.ico", include_in_schema=False)
@@ -110,7 +107,7 @@ async def homepage_redirect():
 @app.middleware("http")
 async def no_cache_static(request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith(("/static/", "/models/")):
+    if request.url.path.startswith("/static/"):
         response.headers["Cache-Control"] = "no-cache, must-revalidate"
     return response
 
