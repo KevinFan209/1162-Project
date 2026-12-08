@@ -33,6 +33,14 @@ python create_admin.py         # 建立管理員帳號
 `admin`。正式對外環境請登入後自行改密碼，不要繼續用預設值。
 
 ## 啟動伺服器 ⚠️ 必須指向 sio_app
+
+> ⚠️ 啟動前先確認 `.env` 內容，具體欄位說明都在 `.env.example` 裡：
+> `SECRET_KEY` 建議改成隨機字串（留著範本預設值在正式環境不安全）；
+> `SENDER_EMAIL` / `SENDER_PASSWORD` 沒填對的話「忘記密碼」寄送 OTP 的功能
+> 會寄不出信（登入、遊戲等其他功能不受影響）；`MOENV_API_KEY` / `CWA_API_KEY`
+> / `DATABASE_URL` 都是可選填，沒填也能正常啟動，`.env.example` 裡每一項都
+> 有寫清楚什麼情況才需要填。
+
 多人同步走 Socket.IO，入口是 `sio_app`（不是 `app`）。
 用 `uvicorn main:app` 或 `fastapi dev main.py` 會讓 `/socket.io` 回 404、多人流程靜默失效。
 且必須在 `BeeRich/` 目錄下啟動（`StaticFiles` 與手勢標準檔為相對路徑）：
